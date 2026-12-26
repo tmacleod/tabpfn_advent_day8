@@ -88,3 +88,10 @@ def test_scrambled_ids_keep_group_sizes_only():
     ids = pd.Series([f"p{i}" for i in person])
     s = scramble(ids, 0)
     assert s.value_counts().sort_index().equals(ids.value_counts().sort_index()) and (s != ids).mean() > 0.9
+
+
+def test_clips_follow_the_rule():
+    from make_demo import choose
+    w = pd.DataFrame({"early": [3, 5, 4, 6, 3, 3, 3], "score": [2, 0, -3, 0, 2, 1, -1]})
+    c = choose(w)
+    assert (c["gained"], c["lost"], c["tied"]) == (0, 2, 3) and len(set(c.values())) == 6

@@ -36,3 +36,8 @@ Overall ON needs ON against both. OFF or HURTS against either means leave it off
 **Our guess.** 20-30% chance of ON.
 
 **Limits.** At most 3,000,000 tokens. All results are published, whatever they say.
+
+## Addendum: how the page's heart clips are chosen
+Added after the first runs had started, before any arm's score or comparison had been looked at.
+
+Recordings are cut into 20-second windows. A window counts if it holds at least 3 early beats and 5 normal beats. "Off" is `normal_ids` and "On" is `think_ids`, so only the switch differs. A window's score is (early beats caught minus false flags) for On, less the same for Off. The page shows the window with the highest score (**gained**), the lowest (**lost**), the zero-score one with the most early beats (**tied**), and three drawn at random with seed 0. Ties go to the first by recording name and time.
