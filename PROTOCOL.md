@@ -41,3 +41,6 @@ Overall ON needs ON against both. OFF or HURTS against either means leave it off
 Added after the first runs had started, before any arm's score or comparison had been looked at.
 
 Recordings are cut into 20-second windows. A window counts if it holds at least 3 early beats and 5 normal beats. "Off" is `normal_ids` and "On" is `think_ids`, so only the switch differs. A window's score is (early beats caught minus false flags) for On, less the same for Off. The page shows the window with the highest score (**gained**), the lowest (**lost**), the zero-score one with the most early beats (**tied**), and three drawn at random with seed 0. Ties go to the first by recording name and time.
+
+## Addendum 2: one control added after the first verdict
+The first verdict was OFF: `think_ids` tied `normal_ids`, and both were ahead of `normal`. That moves the question to the IDs. So we add `normal_scrambled`: Thinking off, IDs shuffled in training, real IDs at test. It was chosen after seeing that result and is reported as exploratory. If `normal_ids` beats it, the gain comes from knowing whose beat is whose.

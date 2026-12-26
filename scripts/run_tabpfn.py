@@ -25,6 +25,7 @@ PROJECT_CAP = 3_000_000
 ARMS = {  # features, Thinking, person IDs
     "normal":          dict(cols=RAW + REL, think=False, ids=None),
     "normal_ids":      dict(cols=RAW + REL, think=False, ids="true"),
+    "normal_scrambled": dict(cols=RAW + REL, think=False, ids="scrambled"),
     "think_ids":       dict(cols=RAW + REL, think=True, ids="true"),
     "think":           dict(cols=RAW + REL, think=True, ids=None),
     "think_scrambled": dict(cols=RAW + REL, think=True, ids="scrambled"),
