@@ -56,6 +56,14 @@ def used_and_limit():
     return tuple(int(v) for v in re.search(r"used (\d+) of the allowed limit of (\d+)", config.get_api_usage()).groups())
 
 
+def daily_left():
+    """Tokens left today on the account; every project shares the daily limit (resets at 00:00 UTC)."""
+    from tabpfn_client.client import ServiceClient
+    from tabpfn_client.config import get_access_token
+    u = ServiceClient.get_api_usage(get_access_token())
+    return u["daily_token_limit"] - u["daily_tokens_used"]
+
+
 def records():
     return [json.loads(x) for x in RUNS.read_text().splitlines()] if RUNS.exists() else []
 
@@ -83,19 +91,29 @@ def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
         return
     if used + q > limit - ACCOUNT_RESERVE or spent + q > PROJECT_CAP:
         raise SystemExit("stopped: over a token cap")
+    if q > (left := daily_left()):
+        raise SystemExit(f"stopped: {left:,} tokens left today, this run needs {q:,}")
     extra = dict(thinking_mode=True, thinking_effort="micro", thinking_timeout_s=SECONDS,
                  thinking_metric="average_precision") if think else {}
     m = TabPFNClassifier(model_path="v4_default", random_state=0, group_col=group, **extra)
     name = f"{key['arm']}_{key['fold']}_{key['rep']}"
-    t0 = time.perf_counter(); m.fit(Xa, ya)
-    t1 = time.perf_counter(); mid = used_and_limit()[0]
-    (ROOT / "data" / "fits").mkdir(exist_ok=True)
-    m.save_model(ROOT / "data" / "fits" / f"{name}.json")
+    saved = ROOT / "data" / "fits" / f"{name}.json"
+    paid = saved.with_suffix(".paid")
+    if paid.exists():  # an earlier run paid for this fit and then stopped: score it, don't fit again
+        m, fit = TabPFNClassifier.load_model(saved), json.loads(paid.read_text())
+    else:
+        t0 = time.perf_counter(); m.fit(Xa, ya)
+        t1 = time.perf_counter()
+        saved.parent.mkdir(exist_ok=True)
+        m.save_model(saved)
+        fit = dict(fit_s=round(t1 - t0, 1), tokens_fit=used_and_limit()[0] - used)
+        paid.write_text(json.dumps(fit))
+    before = used_and_limit()[0]
     t2 = time.perf_counter(); p = m.predict_proba(Xb)[:, list(m.classes_).index(1)]
     t3 = time.perf_counter(); end = used_and_limit()[0]
     np.savez_compressed(ROOT / "results" / "preds" / f"{name}.npz", row=np.asarray(idx, "int32"), p=p.astype("float32"))
     rec = {**key, "n_train": len(Xa), "n_test": len(Xb), "columns": Xa.shape[1], "positives_train": int(ya.sum()),
-           "fit_s": round(t1 - t0, 1), "predict_s": round(t3 - t2, 1), "tokens": end - used, "tokens_fit": mid - used,
+           **fit, "predict_s": round(t3 - t2, 1), "tokens": fit["tokens_fit"] + end - before,
            "tokens_quoted": q, "client": version("tabpfn-client"),
            "served": (m._last_meta or {}).get("billing_model_version"), "when": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     with RUNS.open("a") as f:
