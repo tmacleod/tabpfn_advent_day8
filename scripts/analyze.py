@@ -1,5 +1,6 @@
 """Rebuild every number from saved predictions. No API key and no tokens needed."""
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -41,9 +42,9 @@ if __name__ == "__main__":
         out["arms"][a] = dict(per_person=avg, pooled=pooled, average_precision=ap, tokens=sum(x["tokens"] for x in r),
                               fit_s=sum(x["fit_s"] for x in r), predict_s=sum(x["predict_s"] for x in r))
         print(f"{a:16s} caught/1000 {avg:5.0f} per person {pooled:5.0f} pooled  AP {ap:.3f}  {out['arms'][a]['tokens']:>9,} tokens")
-    for a, b in PAIRS:
-        if a in P and b in P:
-            r = compare(P[a], P[b], y, fold, person)
+    pairs = [(a, b) for a, b in PAIRS if a in P and b in P]
+    with ProcessPoolExecutor(6) as pool:
+        for (a, b), r in zip(pairs, pool.map(compare, *zip(*[(P[a], P[b], y, fold, person) for a, b in pairs]))):
             r["verdict"] = verdict(r)
             out["pairs"][f"{a} - {b}"] = r
             print(f"{a} - {b}: {r['gain']:+.0f} ({r['lo']:+.0f} to {r['hi']:+.0f}) per person, {r['gain_pooled']:+.0f} "
