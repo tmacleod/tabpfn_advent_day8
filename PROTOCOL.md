@@ -44,3 +44,6 @@ Recordings are cut into 20-second windows. A window counts if it holds at least 
 
 ## Addendum 2: one control added after the first verdict
 The first verdict was OFF: `think_ids` tied `normal_ids`, and both were ahead of `normal`. That moves the question to the IDs. So we add `normal_scrambled`: Thinking off, IDs shuffled in training, real IDs at test. It was chosen after seeing that result and is reported as exploratory. If `normal_ids` beats it, the gain comes from knowing whose beat is whose.
+
+## Addendum 3: clip rule changed after seeing the first clips
+The first clips included windows with ventricular beats. Those also sound early, so a careful listener would be marked wrong. Three clips also came from one recording. Now a window must hold no ventricular beats and no unclassified beats, and each recording can appear once (picked in the order gained, lost, tied, random). This changes only the page's demonstration, not any score.

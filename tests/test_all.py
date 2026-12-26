@@ -92,6 +92,8 @@ def test_scrambled_ids_keep_group_sizes_only():
 
 def test_clips_follow_the_rule():
     from make_demo import choose
-    w = pd.DataFrame({"early": [3, 5, 4, 6, 3, 3, 3], "score": [2, 0, -3, 0, 2, 1, -1]})
+    w = pd.DataFrame({"rec": list("aabbcdefg"), "win": range(9), "early": [3, 9, 5, 4, 6, 3, 3, 3, 3],
+                      "score": [2, 0, 0, -3, 0, 2, 1, -1, 0]}).set_index(["rec", "win"])
     c = choose(w)
-    assert (c["gained"], c["lost"], c["tied"]) == (0, 2, 3) and len(set(c.values())) == 6
+    assert (c["gained"], c["lost"], c["tied"]) == (("a", 0), ("b", 3), ("c", 4))
+    assert len({k[0] for k in c.values()}) == 6
