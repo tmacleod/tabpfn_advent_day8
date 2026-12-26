@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Skipped Beat</title>
+<meta name="description" content="Listen to a real heart and tap the early beats. Then see whether one minute of TabPFN-4 Thinking heard more than you did.">
+<style>
+@font-face{font-family:Fredoka;src:url(Fredoka.ttf);font-weight:300 700}
+:root{--paper:#fff6f3;--fine:#f8d9d1;--bold:#eeb3a6;--ink:#1d1a1f;--soft:#6a5d60;--you:#6b3fa0;--off:#257de0;--on:#c94f10;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,button,.big{font-family:Fredoka,system-ui,sans-serif}
+h1{font-size:clamp(40px,8vw,76px);line-height:1;margin:0 0 16px;font-weight:600}
+h2{font-size:30px;margin:64px 0 10px;font-weight:600}
+p{max-width:66ch;margin:0 0 14px}
+.soft{color:var(--soft);font-size:16px}
+.strip{border:2px solid var(--ink);border-radius:6px;margin:24px 0 14px;background:var(--card);overflow:hidden}
+canvas{display:block;width:100%;height:240px;touch-action:manipulation}
+button{font-size:20px;font-weight:600;padding:13px 26px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+button.quiet{background:transparent;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--off);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.marks{display:grid;grid-template-columns:118px 1fr 130px;gap:8px 10px;align-items:center;font-size:16px;margin:6px 0 18px}
+.lane{position:relative;height:26px;border-bottom:2px solid var(--bold)}
+.lane i{position:absolute;top:3px;width:12px;height:18px;margin-left:-6px;border-radius:3px;background:var(--c)}
+.lane i.false{background:transparent;border:2.5px solid var(--c)}
+.who{font-weight:700;color:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--bold)}
+th{font-weight:600}td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media(max-width:620px){.marks{grid-template-columns:84px 1fr;}.marks .score{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<h1>The Skipped Beat</h1>
+<p>This is a real heart, recorded from someone TabPFN-4 has never met. Turn your sound on. <strong>Press the space bar, or tap the paper, each time a beat comes too early.</strong></p>
+<p class="soft">Every beep is one heartbeat. The clip lasts 20 seconds. Afterwards you'll see your marks beside the model's, with Thinking off and on.</p>
+<div class="strip"><canvas id="c" aria-label="Scrolling heart trace"></canvas></div>
+<div class="row"><button id="go">Listen to heart 1</button><button id="skip" class="quiet" hidden>Show the answer</button><span id="say" class="soft" role="status"></span></div>
+<section id="answer" hidden>
+  <h2 id="ah"></h2>
+  <div class="marks" id="marks"></div>
+  <p class="soft">Filled marks are early beats that were caught. Hollow marks are false alarms. The top row is what the experts marked.</p>
+</section>
+<section id="total" hidden><h2>Your scorecard</h2><div class="scroll"><table id="score"></table></div></section>
+<!--RESULTS-->
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d"),LEN=20,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let clips=[],k=0,taps=[],t0=0,playing=false,ac,raf,done=[],nodes=[];
+const early=c=>c.beats.filter(b=>b.kind===1);
+function size(){const r=devicePixelRatio||1,b=cv.getBoundingClientRect();cv.width=b.width*r;cv.height=b.height*r;g.setTransform(r,0,0,r,0,0);return[b.width,b.height]}
+function paper(w,h,shift,px){for(const[s,c,l]of[[.04,"--fine",.6],[.2,"--bold",1]]){g.strokeStyle=css(c);g.lineWidth=l;g.beginPath();const d=s*px;if(d>3)for(let x=-(shift%d);x<w;x+=d){g.moveTo(x,0);g.lineTo(x,h)}for(let y=h/2%d;y<h;y+=Math.max(d,4)){g.moveTo(0,y);g.lineTo(w,y)}g.stroke()}}
+function draw(t){const[w,h]=size(),c=clips[k],all=t===null,px=all?w/LEN:Math.max(150,w/5),head=all?w:w*.8,left=all?0:t-head/px;g.clearRect(0,0,w,h);paper(w,h,all?0:left*px+1e4*px,px);
+ const s=[...c.trace].map(Math.abs).sort((a,b)=>a-b)[Math.floor(c.trace.length*.995)]||1;g.strokeStyle=css("--ink");g.lineWidth=2;g.lineJoin="round";g.beginPath();let on=false;
+ for(let i=0;i<c.trace.length;i++){const x=(i/100-left)*px;if(x<-5||(!all&&x>head))continue;const y=h*.55-Math.max(-1.25,Math.min(1.25,c.trace[i]/s))*h*.36;on?g.lineTo(x,y):g.moveTo(x,y);on=true}g.stroke();
+ if(!all){g.fillStyle=css("--you");for(const p of taps){const x=(p-left)*px;g.fillRect(x-5,h-22,10,16)}}}
+function beep(at){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=820;v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(.25,at+.005);v.gain.exponentialRampToValueAtTime(.001,at+.09);o.connect(v).connect(ac.destination);o.start(at);o.stop(at+.1);nodes.push(o)}
+function start(){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();taps=[];$("answer").hidden=true;$("go").hidden=true;$("skip").hidden=false;$("say").textContent="Listening. Tap when one comes early.";playing=true;t0=ac.currentTime+.6;nodes=[];clips[k].beats.forEach(b=>beep(t0+b.t));cv.scrollIntoView({block:"nearest"});loop()}
+function loop(){const t=ac.currentTime-t0;if(t>=LEN+.4)return finish();draw(Math.max(0,t));raf=requestAnimationFrame(loop)}
+function tap(){if(playing){const t=ac.currentTime-t0;if(t>0)taps.push(t)}}
+// a tap counts for the nearest unclaimed early beat from 0.15 s before to 0.8 s after it
+function mark(c){const hit=new Set,wrong=[];for(const p of taps){let best=null;for(const b of early(c)){const lag=p-b.t;if(lag>-.15&&lag<.8&&!hit.has(b)&&(!best||Math.abs(p-b.t-.3)<Math.abs(p-best.t-.3)))best=b}best?hit.add(best):wrong.push(p)}return{hit:[...hit].map(b=>b.t),wrong}}
+function lane(name,col,hit,wrong,note){const m=(t,f)=>`<i class="${f?"false":""}" style="left:${100*t/LEN}%"></i>`;return`<div class="who" style="--c:${col}">${name}</div><div class="lane" style="--c:${col}">${hit.map(t=>m(t,0)).join("")}${wrong.map(t=>m(t,1)).join("")}</div><div class="score">${note}</div>`}
+const alarms=n=>n?`, ${n} false`:"";
+function finish(){cancelAnimationFrame(raf);nodes.forEach(o=>{try{o.stop()}catch(e){}});playing=false;const c=clips[k],e=early(c),n=e.length,you=mark(c),m=a=>({hit:e.filter(b=>b[a]).map(b=>b.t),wrong:c.beats.filter(b=>b.kind!==1&&b[a]).map(b=>b.t)}),off=m("off"),on=m("on");
+ draw(null);const why={gained:"the clip where Thinking gained the most",lost:"the clip where Thinking lost the most",tied:"a clip where the switch changed nothing"}[c.name]||"a clip drawn at random";
+ $("ah").textContent=`Heart ${k+1}: ${why}`;const r=(n1,x)=>`${x.hit.length} of ${n}${alarms(x.wrong.length)}`;
+ $("marks").innerHTML=lane("Experts",css("--ink"),e.map(b=>b.t),[],`${n} early`)+lane("You",css("--you"),you.hit,you.wrong,r(0,you))+lane("Thinking off",css("--off"),off.hit,off.wrong,r(0,off))+lane("Thinking on",css("--on"),on.hit,on.wrong,r(0,on));
+ done.push({n,you,off,on});$("answer").hidden=false;$("skip").hidden=true;$("say").textContent="";
+ const sum=(a,f)=>done.reduce((s,d)=>s+d[a][f].length,0),N=done.reduce((s,d)=>s+d.n,0);
+ $("score").innerHTML=`<tr><th>${done.length} ${done.length>1?"hearts":"heart"}, ${N} early beats</th><th class="n">Caught</th><th class="n">False alarms</th></tr>`+[["You","you"],["Thinking off","off"],["Thinking on","on"]].map(([t,a])=>`<tr><td>${t}</td><td class="n">${sum(a,"hit")}</td><td class="n">${sum(a,"wrong")}</td></tr>`).join("");
+ $("total").hidden=false;k=(k+1)%clips.length;if(k===0)done=[];$("go").textContent=k?`Listen to heart ${k+1}`:"Play again";$("go").hidden=false}
+$("go").onclick=start;$("skip").onclick=finish;cv.addEventListener("pointerdown",tap);
+addEventListener("keydown",e=>{if(e.code==="Space"&&playing&&!e.repeat){e.preventDefault();tap()}});
+addEventListener("resize",()=>{if(!playing&&clips.length)draw(null)});
+fetch("clips.json").then(r=>r.json()).then(j=>{clips=j;draw(0)}).catch(()=>$("say").textContent="The clips didn't load. Serve this folder over http and reload.");
+</script>
+</body>
+</html>

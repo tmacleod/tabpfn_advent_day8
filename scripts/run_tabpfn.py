@@ -67,16 +67,15 @@ def quote(Xa, Xb, think):
     return int(fit + cost(Xa, Xb, operation="thinking_predict").estimated_cost)
 
 
-def run(d, arm, fold, rep, quote_only):
+def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
+    """Quote, check the caps, fit, score, and save one run. ``key`` names it in runs.jsonl."""
+    from importlib.metadata import version
+
     from tabpfn_client import TabPFNClassifier
-    import tabpfn_client
-    key = dict(arm=arm, fold=fold, rep=rep)
     done = records()
-    if any(all(r[k] == v for k, v in key.items()) for r in done):
+    if any(all(r.get(k) == v for k, v in key.items()) for r in done):
         return print("already done", key)
-    a = ARMS[arm]
-    Xa, ya, Xb, idx = table(d, arm, fold)
-    q, (used, limit) = quote(Xa, Xb, a["think"]), used_and_limit()
+    q, (used, limit) = quote(Xa, Xb, think), used_and_limit()
     spent = sum(r["tokens"] for r in done)
     print(f"{key} train {Xa.shape} test {Xb.shape} quote {q:,} project {spent:,} account {used:,}/{limit:,}", flush=True)
     if quote_only:
@@ -84,22 +83,28 @@ def run(d, arm, fold, rep, quote_only):
     if used + q > limit - ACCOUNT_RESERVE or spent + q > PROJECT_CAP:
         raise SystemExit("stopped: over a token cap")
     extra = dict(thinking_mode=True, thinking_effort="micro", thinking_timeout_s=SECONDS,
-                 thinking_metric="average_precision") if a["think"] else {}
-    m = TabPFNClassifier(model_path="v4_default", random_state=0, group_col="person" if a["ids"] else None, **extra)
+                 thinking_metric="average_precision") if think else {}
+    m = TabPFNClassifier(model_path="v4_default", random_state=0, group_col=group, **extra)
+    name = f"{key['arm']}_{key['fold']}_{key['rep']}"
     t0 = time.perf_counter(); m.fit(Xa, ya)
     t1 = time.perf_counter(); mid = used_and_limit()[0]
     (ROOT / "data" / "fits").mkdir(exist_ok=True)
-    m.save_model(ROOT / "data" / "fits" / f"{arm}_{fold}_{rep}.json")
+    m.save_model(ROOT / "data" / "fits" / f"{name}.json")
     t2 = time.perf_counter(); p = m.predict_proba(Xb)[:, list(m.classes_).index(1)]
     t3 = time.perf_counter(); end = used_and_limit()[0]
-    np.savez_compressed(ROOT / "results" / "preds" / f"{arm}_{fold}_{rep}.npz", row=idx.astype("int32"), p=p.astype("float32"))
-    rec = {**key, "n_train": len(Xa), "n_test": len(Xb), "columns": Xa.shape[1], "early_train": int(ya.sum()),
+    np.savez_compressed(ROOT / "results" / "preds" / f"{name}.npz", row=np.asarray(idx, "int32"), p=p.astype("float32"))
+    rec = {**key, "n_train": len(Xa), "n_test": len(Xb), "columns": Xa.shape[1], "positives_train": int(ya.sum()),
            "fit_s": round(t1 - t0, 1), "predict_s": round(t3 - t2, 1), "tokens": end - used, "tokens_fit": mid - used,
-           "tokens_quoted": q, "client": tabpfn_client.__version__ if hasattr(tabpfn_client, "__version__") else None,
+           "tokens_quoted": q, "client": version("tabpfn-client"),
            "served": (m._last_meta or {}).get("billing_model_version"), "when": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     with RUNS.open("a") as f:
         f.write(json.dumps(rec) + "\n")
     print("  ", rec, flush=True)
+
+
+def run(d, arm, fold, rep, quote_only):
+    a = ARMS[arm]
+    execute(dict(arm=arm, fold=fold, rep=rep), *table(d, arm, fold), a["think"], "person" if a["ids"] else None, quote_only)
 
 
 if __name__ == "__main__":
