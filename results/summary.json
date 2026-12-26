@@ -1,0 +1,38 @@
+{
+ "arms": {
+  "catboost": {
+   "per_person": 482.50667970791255,
+   "pooled": 416.1826557180052,
+   "average_precision": 0.627284949750253,
+   "tokens": 0,
+   "fit_s": 0,
+   "predict_s": 0
+  },
+  "raw_catboost": {
+   "per_person": 353.3815460242807,
+   "pooled": 341.1442686427665,
+   "average_precision": 0.5524038381385682,
+   "tokens": 0,
+   "fit_s": 0,
+   "predict_s": 0
+  }
+ },
+ "pairs": {
+  "catboost - raw_catboost": {
+   "a": 482.50667970791255,
+   "b": 353.3815460242807,
+   "gain": 129.12513368363187,
+   "lo": 45.49253724042786,
+   "hi": 196.00454334407343,
+   "a_pooled": 416.1826557180052,
+   "b_pooled": 341.1442686427665,
+   "gain_pooled": 75.03838707523869,
+   "lo_pooled": -43.97713036267134,
+   "hi_pooled": 155.310184786445,
+   "helped": 54,
+   "hurt": 20,
+   "people": 81,
+   "verdict": "ON"
+  }
+ }
+}

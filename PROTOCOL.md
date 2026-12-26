@@ -1,0 +1,38 @@
+# Rules, committed before any TabPFN call
+
+**Question.** Is one minute of TabPFN-4 Thinking worth it for finding early heartbeats in people the model has never met?
+
+**Data.** MIT-BIH Arrhythmia and MIT-BIH Supraventricular (PhysioNet, ODC-By 1.0). 284,395 beats from 121 people or recordings; 14,979 early (supraventricular) beats, 81 people with at least 10. Recordings with pacemakers are left out; recordings 201 and 202 count as one person. Beat positions come from the databases. These are finished recordings: some features use later beats, so nothing here is live detection, and nothing here is medical advice.
+
+**Split.** Four folds by person (`results/people.csv`). At most 400 training beats per person, all beats of the test people scored. Every arm sees the same rows.
+
+**Arms** (`scripts/run_tabpfn.py`)
+
+| Arm | Own-rhythm features | Thinking (60 s, average precision) | Person IDs (`group_col`) |
+|---|---|---|---|
+| `normal` | yes | off | no |
+| `normal_ids` | yes | off | yes |
+| `think_ids` | yes | **on** | yes |
+| `think` | yes | on | no |
+| `raw_normal`, `raw_normal_ids`, `raw_think_ids` | no | off, off, on | no, yes, yes |
+| `think_scrambled` (only if `think_ids` and `think` differ: 95% interval excludes zero) | yes | on | shuffled in training |
+
+`normal_ids` matters: `group_col` also works with Thinking off, so without it a gain from the IDs would be credited to Thinking.
+
+**Measure.** Early beats caught per 1,000, at 10 false flags per 1,000 other beats, cut-off set in each fold. Main number: the average over the 81 people with 10+ early beats. Pooled result always reported beside it. Interval: 95%, 1,000 draws, people resampled within folds, cut-offs recomputed each draw. It doesn't cover run-to-run variation of a fit; one `think_ids` fold is repeated to look at that.
+
+**Verdict** for `think_ids` against `normal` and against `normal_ids`:
+- **ON:** gain of at least 20, interval above zero, pooled gain positive.
+- **HURTS:** interval below zero.
+- **OFF:** otherwise, interval entirely below +20.
+- **CAN'T TELL:** anything else.
+
+Overall ON needs ON against both. OFF or HURTS against either means leave it off (HURTS overall only if both). Anything else is CAN'T TELL.
+
+**Second kind of table, with a bet.** Hospital readmissions within 30 days (UCI Diabetes 130, 99,343 stays, 1.4 per patient), one patient-grouped split, same switch, riskiest 10% called. **Our bet: leave Thinking off.**
+
+**Known before these rules.** Free CatBoost runs on these heartbeats (about 420 of 1,000 caught pooled, own-rhythm features help, supraventricular beats have the most room) shaped the choice of target and the margin of 20. No TabPFN model had been run on this data.
+
+**Our guess.** 20-30% chance of ON.
+
+**Limits.** At most 3,000,000 tokens. All results are published, whatever they say.
