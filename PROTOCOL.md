@@ -47,3 +47,6 @@ The first verdict was OFF: `think_ids` tied `normal_ids`, and both were ahead of
 
 ## Addendum 3: clip rule changed after seeing the first clips
 The first clips included windows with ventricular beats. Those also sound early, so a careful listener would be marked wrong. Three clips also came from one recording. Now a window must hold no ventricular beats and no unclassified beats, and each recording can appear once (picked in the order gained, lost, tied, random). This changes only the page's demonstration, not any score.
+
+## Addendum 4: one longer Thinking fit, declared before it was run
+All results above were in: 60 seconds of Thinking added nothing over the same table with IDs. The obvious objection is that a minute is too short. So `think_ids_5min` gives Thinking 300 seconds, five times as long, on fold 0 only (the fold where the repeat showed how much a fit varies). It is compared with `normal_ids` and with both 60-second fits on the same people. One fold can't earn an ON or OFF; it is reported as exploratory, whatever it says.

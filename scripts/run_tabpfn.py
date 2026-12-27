@@ -27,6 +27,7 @@ ARMS = {  # features, Thinking, person IDs
     "normal_ids":      dict(cols=RAW + REL, think=False, ids="true"),
     "normal_scrambled": dict(cols=RAW + REL, think=False, ids="scrambled"),
     "think_ids":       dict(cols=RAW + REL, think=True, ids="true"),
+    "think_ids_5min":  dict(cols=RAW + REL, think=True, ids="true", seconds=300),
     "think":           dict(cols=RAW + REL, think=True, ids=None),
     "think_scrambled": dict(cols=RAW + REL, think=True, ids="scrambled"),
     "raw_normal":      dict(cols=RAW, think=False, ids=None),
@@ -68,15 +69,15 @@ def records():
     return [json.loads(x) for x in RUNS.read_text().splitlines()] if RUNS.exists() else []
 
 
-def quote(Xa, Xb, think):
+def quote(Xa, Xb, think, seconds=SECONDS):
     from tabpfn_client.cost import estimate_cost as cost
     if not think:
         return cost(Xa, Xb).estimated_cost
-    fit = cost(Xa, operation="thinking_fit", thinking_effort="micro").estimated_cost * SECONDS / 300
+    fit = cost(Xa, operation="thinking_fit", thinking_effort="micro").estimated_cost * seconds / 300
     return int(fit + cost(Xa, Xb, operation="thinking_predict").estimated_cost)
 
 
-def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
+def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False, seconds=SECONDS):
     """Quote, check the caps, fit, score, and save one run. ``key`` names it in runs.jsonl."""
     from importlib.metadata import version
 
@@ -84,7 +85,7 @@ def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
     done = records()
     if any(all(r.get(k) == v for k, v in key.items()) for r in done):
         return print("already done", key)
-    q, (used, limit) = quote(Xa, Xb, think), used_and_limit()
+    q, (used, limit) = quote(Xa, Xb, think, seconds), used_and_limit()
     spent = sum(r["tokens"] for r in done)
     print(f"{key} train {Xa.shape} test {Xb.shape} quote {q:,} project {spent:,} account {used:,}/{limit:,}", flush=True)
     if quote_only:
@@ -93,7 +94,7 @@ def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
         raise SystemExit("stopped: over a token cap")
     if q > (left := daily_left()):
         raise SystemExit(f"stopped: {left:,} tokens left today, this run needs {q:,}")
-    extra = dict(thinking_mode=True, thinking_effort="micro", thinking_timeout_s=SECONDS,
+    extra = dict(thinking_mode=True, thinking_effort="micro", thinking_timeout_s=seconds,
                  thinking_metric="average_precision") if think else {}
     m = TabPFNClassifier(model_path="v4_default", random_state=0, group_col=group, **extra)
     name = f"{key['arm']}_{key['fold']}_{key['rep']}"
@@ -123,7 +124,8 @@ def execute(key, Xa, ya, Xb, idx, think, group, quote_only=False):
 
 def run(d, arm, fold, rep, quote_only):
     a = ARMS[arm]
-    execute(dict(arm=arm, fold=fold, rep=rep), *table(d, arm, fold), a["think"], "person" if a["ids"] else None, quote_only)
+    execute(dict(arm=arm, fold=fold, rep=rep), *table(d, arm, fold), a["think"], "person" if a["ids"] else None, quote_only,
+            a.get("seconds", SECONDS))
 
 
 if __name__ == "__main__":
