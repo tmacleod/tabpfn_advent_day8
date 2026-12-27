@@ -61,3 +61,15 @@ Our IDs look like `mitdb_100` and `svdb_800`. The prefix says which database a p
 - Otherwise: the ID result may depend on the names. We say so at the top of the README and withdraw the claim that the name tag did it.
 
 Codes minus the original names is reported either way.
+
+## Addendum 7: a missing control in someone else's result. Declared before it was run
+[The Thinking Switch](https://github.com/abenvenho/tabpfn-thinking-switch) (MIT licence, commit 8204210) is the best public case for Thinking. It reports gains on hard-drive failures and jet-engine wear when Thinking is told which rows belong together. In that study the ID was shown only to Thinking, so "ID + Thinking" was compared with "no ID, no Thinking": two changes at once. We add the missing arm, **ID with Thinking off** (`group_col` only), on the same splits: drives at 2,100, 21,000 and 70,000 training rows, engines at 2,000 and 20,000, three splits each.
+
+**Rebuild check first.** Two of their plain runs must repeat within 0.002 of the published score. If not, we stop.
+
+**Rule, per table size**, with their own smallest useful gains (0.02 average precision for drives, 0.01 RMSE of the log for engines). "Thinking minus ID" is their published "ID + Thinking" score against our "ID, Thinking off" score on the same split:
+- **THINKING PAYS:** the average gain reaches the margin and all three splits agree.
+- **THE ID EXPLAINS IT:** Thinking minus ID is below the margin, and ID minus plain reaches the margin in all three splits' average and direction.
+- **CAN'T TELL:** anything else.
+
+We report all five, whatever they say. Three splits make this a check, not a proof. Their Thinking arm also got a time column, which normal mode doesn't accept, so any small edge for Thinking could come from that. Our guess: the ID explains the drives; the engines could go either way.
