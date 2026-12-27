@@ -50,3 +50,6 @@ The first clips included windows with ventricular beats. Those also sound early,
 
 ## Addendum 4: one longer Thinking fit, declared before it was run
 All results above were in: 60 seconds of Thinking added nothing over the same table with IDs. The obvious objection is that a minute is too short. So `think_ids_5min` gives Thinking 300 seconds, five times as long, on fold 0 only (the fold where the repeat showed how much a fit varies). It is compared with `normal_ids` and with both 60-second fits on the same people. One fold can't earn an ON or OFF; it is reported as exploratory, whatever it says.
+
+## Addendum 5: a third row on the page
+After the results, the page also shows `normal` ("Plain") beside `normal_ids` ("Name tag") and `think_ids` ("Name tag + Thinking"). The clips are the same six, still picked by comparing only the last two.

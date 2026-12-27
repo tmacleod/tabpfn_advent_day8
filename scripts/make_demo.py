@@ -35,7 +35,7 @@ def choose(w: pd.DataFrame) -> dict:
 if __name__ == "__main__":
     d = pd.read_parquet(ROOT / "data" / "beats.parquet")
     y, fold = (d.y == 1).astype(int).to_numpy(), d.fold.to_numpy()
-    d["off"], d["on"] = (flags(load(a, len(d)), y, fold) for a in ("normal_ids", "think_ids"))
+    d["plain"], d["off"], d["on"] = (flags(load(a, len(d)), y, fold) for a in ("normal", "normal_ids", "think_ids"))
     d["win"], d["early"], d["normal"], d["ventricular"] = (d.t // SECONDS).astype(int), y, d.y == 0, d.y == 2
     for a in ("off", "on"):
         d[a + "_net"] = np.where(y == 1, d[a], -d[a].astype(int))
@@ -55,8 +55,8 @@ if __name__ == "__main__":
         step = np.linspace(0, len(x) - 1, SECONDS * 100).astype(int)
         clips.append(dict(name=name, recording=rec, start=int(win * SECONDS), score=int(w.score[(rec, win)]),
                           trace=[round(float(v), 3) for v in np.nan_to_num(x[step] - np.nanmedian(x))],
-                          beats=[dict(t=round(float(t) - win * SECONDS, 3), kind=int(k), off=bool(o), on=bool(n))
-                                 for t, k, o, n in zip(b.t, b.y, b.off, b.on)]))
+                          beats=[dict(t=round(float(t) - win * SECONDS, 3), kind=int(k), plain=bool(p), off=bool(o), on=bool(n))
+                                 for t, k, p, o, n in zip(b.t, b.y, b.plain, b.off, b.on)]))
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "clips.json").write_text(json.dumps(clips))
     print(len(w), "windows;", {c["name"]: (c["recording"], c["start"], c["score"]) for c in clips})

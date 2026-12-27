@@ -97,3 +97,11 @@ def test_clips_follow_the_rule():
     c = choose(w)
     assert (c["gained"], c["lost"], c["tied"]) == (("a", 0), ("b", 3), ("c", 4))
     assert len({k[0] for k in c.values()}) == 6
+
+
+def test_name_tag_test_sees_a_real_gain_and_not_a_fake_one():
+    from name_tag_test import gain, word
+    g, lo, hi = gain(y, noise, good, person, draws=60)
+    assert g > 0 and word(lo, hi) == "helps"
+    assert word(*gain(y, good, noise, person, draws=60)[1:]) == "hurts"
+    assert gain(y, good, good, person, draws=20) == (0, 0, 0)

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Skipped Beat</title>
-<meta name="description" content="Listen to a real heart and tap the early beats. Then see whether one minute of TabPFN-4 Thinking heard more than you did.">
+<meta name="description" content="Listen to a real heart and tap the early beats. Then see what helped TabPFN-4 more: a minute of Thinking, or knowing whose beat is whose.">
 <style>
 @font-face{font-family:Fredoka;src:url(Fredoka.ttf);font-weight:300 700}
-:root{--paper:#fff6f3;--fine:#f8d9d1;--bold:#eeb3a6;--ink:#1d1a1f;--soft:#6a5d60;--you:#6b3fa0;--off:#257de0;--on:#c94f10;--card:#fff}
+:root{--paper:#fff6f3;--fine:#f8d9d1;--bold:#eeb3a6;--ink:#1d1a1f;--soft:#6a5d60;--you:#6b3fa0;--plain:#6a5d60;--off:#257de0;--on:#c94f10;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
@@ -32,13 +32,21 @@ th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--bold)
 th{font-weight:600}td.n,th.n{text-align:right}
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
+.bars{margin:18px 0 28px}
+.bars div{display:grid;grid-template-columns:210px 1fr 60px;gap:12px;align-items:center;margin:7px 0}
+.bars b{display:block;height:26px;border-radius:0 4px 4px 0;background:var(--c);width:var(--w)}
+.bars em{font:600 20px Fredoka,system-ui,sans-serif}
+.bars small{color:var(--soft);font-size:15px;text-align:right}
+h3{font:600 20px Fredoka,system-ui,sans-serif;margin:26px 0 6px}
+.bars span.bar{display:flex;align-items:center;gap:8px;min-width:0}
+@media(max-width:600px){.bars div{grid-template-columns:1fr 52px;gap:0 8px}.bars div>span:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
 <h1>The Skipped Beat</h1>
 <p>This is a real heart, recorded from someone TabPFN-4 has never met. Turn your sound on. <strong>Press the space bar, or tap the paper, each time a beat comes too early.</strong></p>
-<p class="soft">Every beep is one heartbeat. The clip lasts 20 seconds. Afterwards you'll see your marks beside the model's, with Thinking off and on.</p>
+<p class="soft">Every beep is one heartbeat. The clip lasts 20 seconds. Afterwards you'll see your marks beside three versions of the model: plain, told whose beat is whose (the name tag), and with a minute of Thinking on top.</p>
 <div class="strip"><canvas id="c" aria-label="Scrolling heart trace"></canvas></div>
 <div class="row"><button id="go">Listen to heart 1</button><button id="skip" class="quiet" hidden>Show the answer</button><span id="say" class="soft" role="status"></span></div>
 <section id="answer" hidden>
@@ -47,7 +55,31 @@ th{font-weight:600}td.n,th.n{text-align:right}
   <p class="soft">Filled marks are early beats that were caught. Hollow marks are false alarms. The top row is what the experts marked.</p>
 </section>
 <section id="total" hidden><h2>Your scorecard</h2><div class="scroll"><table id="score"></table></div></section>
-<!--RESULTS-->
+<section id="results">
+<h2>It wasn't the thinking. It was the name tag.</h2>
+<p>Six clips are a game. This is the measurement: 121 people and recordings, 284,395 beats, nobody in both training and test. The bars show how many of every 1,000 early beats were caught, at 10 false flags per 1,000 other beats. The last column is tokens per run.</p>
+<p class="soft"><span class="who" style="--c:var(--off)">Blue</span>: Thinking off. <span class="who" style="--c:var(--on)">Orange</span>: Thinking on for a minute.</p>
+<h3>Beats only</h3>
+<div class="bars">
+  <div title="Plain: 332 of 1,000 early beats, 34k tokens per run"><span>Plain</span><span class="bar" style="--c:var(--off);--w:53.5%"><b></b><em>332</em></span><small>34k</small></div>
+  <div title="Name tag: 455 of 1,000 early beats, 34k tokens per run"><span>Name tag</span><span class="bar" style="--c:var(--off);--w:73.3%"><b></b><em>455</em></span><small>34k</small></div>
+  <div title="Name tag + Thinking: 435 of 1,000 early beats, 117k tokens per run"><span>Name tag + Thinking</span><span class="bar" style="--c:var(--on);--w:70.1%"><b></b><em>435</em></span><small>117k</small></div>
+</div>
+<h3>Beats, plus each person's own rhythm</h3>
+<div class="bars">
+  <div title="Plain: 480 of 1,000 early beats, 35k tokens per run"><span>Plain</span><span class="bar" style="--c:var(--off);--w:77.3%"><b></b><em>480</em></span><small>35k</small></div>
+  <div title="Shuffled name tag: 472 of 1,000 early beats, 35k tokens per run"><span>Shuffled name tag</span><span class="bar" style="--c:var(--off);--w:76.1%"><b></b><em>472</em></span><small>35k</small></div>
+  <div title="Thinking: 479 of 1,000 early beats, 119k tokens per run"><span>Thinking</span><span class="bar" style="--c:var(--on);--w:77.2%"><b></b><em>479</em></span><small>119k</small></div>
+  <div title="Name tag: 534 of 1,000 early beats, 35k tokens per run"><span>Name tag</span><span class="bar" style="--c:var(--off);--w:86.2%"><b></b><em>534</em></span><small>35k</small></div>
+  <div title="Name tag + Thinking: 531 of 1,000 early beats, 119k tokens per run"><span>Name tag + Thinking</span><span class="bar" style="--c:var(--on);--w:85.6%"><b></b><em>531</em></span><small>119k</small></div>
+</div>
+<p>The name tag is the <code>group_col</code> setting: a column that says which rows belong to the same person. It works with Thinking off, and it costs almost nothing. On the simpler table it added 123 catches per 1,000 (95% interval 28 to 177). On the richer one it added 55 (&minus;6 to 105), so that gain is likely, not proven.</p>
+<p>With everything else equal, a minute of Thinking changed the catch by &minus;4, &minus;1 and &minus;20 per 1,000, for more than three times the tokens.</p>
+<h2>What to do tomorrow</h2>
+<p><strong>Several rows per person, machine or site?</strong> Pass that column as <code>group_col</code> and leave Thinking off. Then test Thinking against <em>that</em>, not against the plain model. Flip the switch only if it wins by a margin you named first.</p>
+<p>The <a href="https://github.com/tmacleod/tabpfn_advent_day8">repository</a> has a script that runs this test on your own table, all the results, and the rules we set before the first run.</p>
+<p class="soft">These are finished recordings, not live monitoring, and nothing here is medical advice. Heart recordings: MIT-BIH Arrhythmia and Supraventricular Arrhythmia databases, PhysioNet, ODC-By 1.0.</p>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d"),LEN=20,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -67,13 +99,13 @@ function tap(){if(playing){const t=ac.currentTime-t0;if(t>0)taps.push(t)}}
 function mark(c){const hit=new Set,wrong=[];for(const p of taps){let best=null;for(const b of early(c)){const lag=p-b.t;if(lag>-.15&&lag<.8&&!hit.has(b)&&(!best||Math.abs(p-b.t-.3)<Math.abs(p-best.t-.3)))best=b}best?hit.add(best):wrong.push(p)}return{hit:[...hit].map(b=>b.t),wrong}}
 function lane(name,col,hit,wrong,note){const m=(t,f)=>`<i class="${f?"false":""}" style="left:${100*t/LEN}%"></i>`;return`<div class="cap"><span class="who" style="--c:${col}">${name}</span><span>${note}</span></div><div class="lane" style="--c:${col}">${hit.map(t=>m(t,0)).join("")}${wrong.map(t=>m(t,1)).join("")}</div>`}
 const alarms=n=>n?`, ${n} false`:"";
-function finish(){cancelAnimationFrame(raf);nodes.forEach(o=>{try{o.stop()}catch(e){}});playing=false;const c=clips[k],e=early(c),n=e.length,you=mark(c),m=a=>({hit:e.filter(b=>b[a]).map(b=>b.t),wrong:c.beats.filter(b=>b.kind!==1&&b[a]).map(b=>b.t)}),off=m("off"),on=m("on");
+function finish(){cancelAnimationFrame(raf);nodes.forEach(o=>{try{o.stop()}catch(e){}});playing=false;const c=clips[k],e=early(c),n=e.length,you=mark(c),m=a=>({hit:e.filter(b=>b[a]).map(b=>b.t),wrong:c.beats.filter(b=>b.kind!==1&&b[a]).map(b=>b.t)}),plain=m("plain"),off=m("off"),on=m("on");
  draw(null);const why={gained:"the clip where Thinking gained the most",lost:"the clip where Thinking lost the most",tied:"a clip where the switch changed nothing"}[c.name]||"a clip drawn at random";
  $("ah").textContent=`Heart ${k+1}: ${why}`;const r=(n1,x)=>`${x.hit.length} of ${n}${alarms(x.wrong.length)}`;
- $("marks").innerHTML=lane("Experts",css("--ink"),e.map(b=>b.t),[],`${n} early`)+lane("You",css("--you"),you.hit,you.wrong,r(0,you))+lane("Thinking off",css("--off"),off.hit,off.wrong,r(0,off))+lane("Thinking on",css("--on"),on.hit,on.wrong,r(0,on));
- done.push({n,you,off,on});$("answer").hidden=false;$("skip").hidden=true;$("say").textContent="";
+ $("marks").innerHTML=lane("Experts",css("--ink"),e.map(b=>b.t),[],`${n} early`)+lane("You",css("--you"),you.hit,you.wrong,r(0,you))+lane("Plain",css("--plain"),plain.hit,plain.wrong,r(0,plain))+lane("Name tag",css("--off"),off.hit,off.wrong,r(0,off))+lane("Name tag + Thinking",css("--on"),on.hit,on.wrong,r(0,on));
+ done.push({n,you,plain,off,on});$("answer").hidden=false;$("skip").hidden=true;$("say").textContent="";
  const sum=(a,f)=>done.reduce((s,d)=>s+d[a][f].length,0),N=done.reduce((s,d)=>s+d.n,0);
- $("score").innerHTML=`<tr><th>${done.length} ${done.length>1?"hearts":"heart"}, ${N} early beats</th><th class="n">Caught</th><th class="n">False alarms</th></tr>`+[["You","you"],["Thinking off","off"],["Thinking on","on"]].map(([t,a])=>`<tr><td>${t}</td><td class="n">${sum(a,"hit")}</td><td class="n">${sum(a,"wrong")}</td></tr>`).join("");
+ $("score").innerHTML=`<tr><th>${done.length} ${done.length>1?"hearts":"heart"}, ${N} early beats</th><th class="n">Caught</th><th class="n">False alarms</th></tr>`+[["You","you"],["Plain","plain"],["Name tag","off"],["Name tag + Thinking","on"]].map(([t,a])=>`<tr><td>${t}</td><td class="n">${sum(a,"hit")}</td><td class="n">${sum(a,"wrong")}</td></tr>`).join("");
  $("total").hidden=false;k=(k+1)%clips.length;if(k===0)done=[];$("go").textContent=k?`Listen to heart ${k+1}`:"Play again";$("go").hidden=false}
 $("go").onclick=start;$("skip").onclick=finish;cv.addEventListener("pointerdown",tap);
 addEventListener("keydown",e=>{if(e.code==="Space"&&playing&&!e.repeat){e.preventDefault();tap()}});

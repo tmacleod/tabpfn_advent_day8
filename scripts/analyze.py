@@ -10,9 +10,10 @@ from sklearn.metrics import average_precision_score
 from scoring import catches, compare, overall, summary, verdict
 
 ROOT = Path(__file__).resolve().parents[1]
-PAIRS = [("think_ids", "normal"), ("think_ids", "normal_ids"), ("normal_ids", "normal"), ("normal_ids", "normal_scrambled"), ("think", "normal"),
+PAIRS = [("think_ids", "normal"), ("think_ids", "normal_ids"), ("normal_ids", "normal"), ("normal_ids", "normal_scrambled"),
+         ("normal_scrambled", "normal"), ("think", "normal"),
          ("think_ids", "think"), ("think_ids", "think_scrambled"), ("raw_think_ids", "raw_normal"),
-         ("raw_think_ids", "raw_normal_ids"), ("raw_think_ids", "normal"), ("normal", "raw_normal"), ("normal", "catboost"),
+         ("raw_think_ids", "raw_normal_ids"), ("raw_normal_ids", "raw_normal"), ("raw_think_ids", "normal"), ("normal", "raw_normal"), ("normal", "catboost"),
          ("catboost", "raw_catboost")]
 
 
@@ -53,4 +54,26 @@ if __name__ == "__main__":
     if all(q):
         out["overall"] = overall(*(x["verdict"] for x in q))
         print("OVERALL:", out["overall"])
+    # fold 0 only: does a repeat change anything, and does five times the thinking?
+    i = fold == 0
+    F = {"normal": ("normal", 0), "normal_ids": ("normal_ids", 0), "think_ids 60 s": ("think_ids", 0),
+         "think_ids 60 s, repeat": ("think_ids", 1), "think_ids 300 s": ("think_ids_5min", 0)}
+    F = {k: q[i] for k, (a, rep) in F.items() if not np.isnan((q := load(a, len(d), rep))[i]).any()}
+    who = pd.factorize(person[i])[0]
+    out["fold0"] = {k: compare(q, F["normal_ids"], y[i], fold[i], who) for k, q in F.items()}
+    for k, r in out["fold0"].items():
+        print(f"fold 0, {k}: {r['a']:.0f} per person, {r['a_pooled']:.0f} pooled; minus normal_ids {r['gain']:+.0f} ({r['lo']:+.0f} to {r['hi']:+.0f})")
+    # most of the ID gain could sit in a few people: drop the three it helped most
+    ok = n >= 10
+    out["without_top3"] = {}
+    for a, b in (("normal_ids", "normal"), ("normal_ids", "normal_scrambled"), ("raw_normal_ids", "raw_normal")):
+        g = 1000 * (catches(P[a], y, fold, person) - catches(P[b], y, fold, person))[ok] / n[ok]
+        out["without_top3"][f"{a} - {b}"] = float(np.sort(g)[:-3].mean())
+        print(f"{a} - {b}: median person {np.median(g):+.0f}, without the 3 people helped most {np.sort(g)[:-3].mean():+.0f}")
+    from run_hospital import score
+    out["hospital"] = score()
+    print("hospital, readmissions per 1,000 calls:", {k: {a: round(float(b), 1) for a, b in v.items()} if isinstance(v, dict) else round(float(v), 1)
+                                                      for k, v in out["hospital"].items()})
+    out["tokens_total"] = sum(x["tokens"] for x in runs)
+    print("tokens, all runs:", f"{out['tokens_total']:,}")
     (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1))
