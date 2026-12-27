@@ -68,6 +68,8 @@ Thinking was told to optimise average precision. It didn't improve that either: 
 
 Shuffled IDs added nothing over plain (−8, −28 to +6), which suggests that the grouping itself matters and not just an extra column. This control is borderline: with other random seeds the interval's lower end falls between −1 and +1. We didn't run it on the beats-only table. Gains are computed before rounding.
 
+**Is the ID cheating?** Test people never appear in training, so no ID can be memorised. But ours look like `mitdb_100` and `svdb_800`, which names the source database, and one has 66 early beats per 1,000 while the other has 28. So we gave everyone a random code name and ran the beats-only table again. All 284,395 predictions came out identical (455 per 1,000). The model uses which beats belong together, not what the person is called.
+
 **The trap.** On the beats-only table, "Thinking with IDs" against "plain" reads **+103 (+28 to +154)** and passes our ON rule. That comparison changes two things at once. With the IDs alone, the gain is +123.
 
 ![Tokens against early beats caught](results/tradeoff.png)
@@ -116,7 +118,7 @@ Its verdict uses average precision and has no minimum gain built in, so name you
 - **We tested short Thinking on two kinds of table.** Longer efforts, wide tables or other targets may behave differently. That is what the script is for.
 - **The ID gain is uneven.** On the own-rhythm table the typical (median) person gained nothing, and without the three people helped most the average gain falls from +55 to +28. On beats only, it falls from +123 to +96.
 - **Pooled over all beats, no ID gain is certain** (+50, −119 to +163 on beats only), because a few people hold most of the early beats.
-- **The shuffled-ID control and the 5-minute fit were added after the first results**; [PROTOCOL.md](PROTOCOL.md) says when. The main rules were committed before the first TabPFN call.
+- **The shuffled-ID control, the 5-minute fit and the code-name check were added after the first results**; [PROTOCOL.md](PROTOCOL.md) says when. The main rules were committed before the first TabPFN call.
 - **This is not a medical device.** The recordings are finished, some features look at later beats, and the databases supply the beat positions. Pacemaker recordings are left out.
 - Intervals resample people, not fits.
 
@@ -140,13 +142,13 @@ Set `TABPFN_TOKEN`. Every call prints its price first (`--quote` stops there), a
 
 ```
 .venv/bin/python scripts/run_catboost.py
-.venv/bin/python scripts/run_tabpfn.py --arms normal normal_ids think_ids think normal_scrambled raw_normal raw_normal_ids raw_think_ids
+.venv/bin/python scripts/run_tabpfn.py --arms normal normal_ids think_ids think normal_scrambled raw_normal raw_normal_ids raw_normal_codes raw_think_ids
 .venv/bin/python scripts/run_tabpfn.py --arms think_ids --folds 0 --rep 1
 .venv/bin/python scripts/run_tabpfn.py --arms think_ids_5min --folds 0
 .venv/bin/python scripts/run_hospital.py
 ```
 
-In all we used 2,821,753 tokens: 2,735,000 for the experiments and 86,753 to try the script above. Charges matched the quotes, except that two hospital runs with Thinking off cost 9,186 tokens more than quoted.
+In all we used 2,957,618 tokens: 2,870,865 for the experiments and 86,753 to try the script above. Charges matched the quotes, except that two hospital runs with Thinking off cost 9,186 tokens more than quoted.
 
 ## Credits
 

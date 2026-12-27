@@ -64,6 +64,14 @@
    "fit_s": 11.1,
    "predict_s": 26.6
   },
+  "raw_normal_codes": {
+   "per_person": 454.5716836863501,
+   "pooled": 400.3605047065892,
+   "average_precision": 0.6511403520212469,
+   "tokens": 135865,
+   "fit_s": 14.3,
+   "predict_s": 27.8
+  },
   "catboost": {
    "per_person": 482.50667970791255,
    "pooled": 416.1826557180052,
@@ -242,6 +250,38 @@
    "people": 81,
    "verdict": "ON"
   },
+  "raw_normal_codes - raw_normal": {
+   "a": 454.5716836863501,
+   "b": 331.94340396881114,
+   "gain": 122.62827971753899,
+   "lo": 28.335655229128253,
+   "hi": 176.85354235142492,
+   "a_pooled": 400.3605047065892,
+   "b_pooled": 350.82448761599574,
+   "gain_pooled": 49.536017090593475,
+   "lo_pooled": -118.78486161582748,
+   "hi_pooled": 163.26695345258813,
+   "helped": 56,
+   "hurt": 14,
+   "people": 81,
+   "verdict": "ON"
+  },
+  "raw_normal_ids - raw_normal_codes": {
+   "a": 454.5716836863501,
+   "b": 454.5716836863501,
+   "gain": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "a_pooled": 400.3605047065892,
+   "b_pooled": 400.3605047065892,
+   "gain_pooled": 0.0,
+   "lo_pooled": 0.0,
+   "hi_pooled": 0.0,
+   "helped": 0,
+   "hurt": 0,
+   "people": 81,
+   "verdict": "OFF"
+  },
   "raw_think_ids - normal": {
    "a": 434.8261639250149,
    "b": 479.54605337583956,
@@ -405,5 +445,5 @@
    "hi": 4.531722054380665
   }
  },
- "tokens_total": 2735000
+ "tokens_total": 2870865
 }
