@@ -1,0 +1,16 @@
+{"dataset": "backblaze", "n_train": 21000, "seed": 0, "ids": false, "score": 0.5724638940654498, "seconds": 16.7, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:18-0600"}
+{"dataset": "cmapss", "n_train": 20000, "seed": 0, "ids": false, "score": 0.28922916058978326, "seconds": 4.2, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:23-0600"}
+{"dataset": "backblaze", "n_train": 21000, "seed": 0, "ids": true, "score": 0.6226148831519382, "seconds": 6.4, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:30-0600"}
+{"dataset": "backblaze", "n_train": 21000, "seed": 1, "ids": true, "score": 0.5661817340555003, "seconds": 6.4, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:37-0600"}
+{"dataset": "backblaze", "n_train": 21000, "seed": 2, "ids": true, "score": 0.5758897317294589, "seconds": 6.5, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:45-0600"}
+{"dataset": "cmapss", "n_train": 20000, "seed": 0, "ids": true, "score": 0.2670502633522834, "seconds": 4.0, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:51-0600"}
+{"dataset": "cmapss", "n_train": 20000, "seed": 1, "ids": true, "score": 0.24345473987386593, "seconds": 5.9, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:55:57-0600"}
+{"dataset": "cmapss", "n_train": 20000, "seed": 2, "ids": true, "score": 0.2525601541692181, "seconds": 5.0, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:56:03-0600"}
+{"dataset": "backblaze", "n_train": 70000, "seed": 0, "ids": true, "score": 0.6490581749318682, "seconds": 12.3, "tokens": 25016, "tokens_quoted": 25016, "when": "2026-12-27T14:56:16-0600"}
+{"dataset": "backblaze", "n_train": 70000, "seed": 1, "ids": true, "score": 0.6089493091252511, "seconds": 12.0, "tokens": 25014, "tokens_quoted": 25014, "when": "2026-12-27T14:56:30-0600"}
+{"dataset": "backblaze", "n_train": 70000, "seed": 2, "ids": true, "score": 0.6247966453641177, "seconds": 12.0, "tokens": 25023, "tokens_quoted": 25023, "when": "2026-12-27T14:56:43-0600"}
+{"dataset": "backblaze", "n_train": 2100, "seed": 0, "ids": true, "score": 0.39073034560586306, "seconds": 3.9, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:56:48-0600"}
+{"dataset": "backblaze", "n_train": 2100, "seed": 1, "ids": true, "score": 0.4679767197356264, "seconds": 4.3, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:56:53-0600"}
+{"dataset": "backblaze", "n_train": 2100, "seed": 2, "ids": true, "score": 0.5139697657710302, "seconds": 3.9, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:56:59-0600"}
+{"dataset": "cmapss", "n_train": 2000, "seed": 0, "ids": true, "score": 0.30244307926003494, "seconds": 2.8, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:57:02-0600"}
+{"dataset": "cmapss", "n_train": 2000, "seed": 1, "ids": true, "score": 0.2856883476946691, "seconds": 3.7, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:57:07-0600"}
