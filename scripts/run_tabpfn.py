@@ -32,6 +32,7 @@ ARMS = {  # features, Thinking, person IDs
     "think_scrambled": dict(cols=RAW + REL, think=True, ids="scrambled"),
     "raw_normal":      dict(cols=RAW, think=False, ids=None),
     "raw_normal_ids":  dict(cols=RAW, think=False, ids="true"),
+    "raw_normal_codes": dict(cols=RAW, think=False, ids="codes"),
     "raw_think_ids":   dict(cols=RAW, think=True, ids="true"),
 }
 
@@ -39,6 +40,13 @@ ARMS = {  # features, Thinking, person IDs
 def scramble(ids: pd.Series, seed: int) -> pd.Series:
     """The same IDs dealt to random rows: group sizes stay, meaning goes."""
     return pd.Series(np.random.default_rng(seed).permutation(ids.to_numpy()), index=ids.index)
+
+
+def code_names(people) -> dict:
+    """One random code per person: rows still belong together, but the name says nothing (no database, no order)."""
+    people = sorted(set(people))
+    codes = np.random.default_rng(8).choice(16 ** 8, len(people), replace=False)
+    return {p: f"{c:08x}" for p, c in zip(people, codes)}
 
 
 def table(d: pd.DataFrame, arm: str, fold: int):
@@ -49,6 +57,9 @@ def table(d: pd.DataFrame, arm: str, fold: int):
     if a["ids"]:
         Xa["person"] = scramble(tr.person, fold) if a["ids"] == "scrambled" else tr.person
         Xb["person"] = te.person   # real test IDs in every arm that has IDs
+        if a["ids"] == "codes":
+            names = code_names(d.person)
+            Xa["person"], Xb["person"] = tr.person.map(names), te.person.map(names)
     return Xa, (tr.y == 1).astype(int).to_numpy(), Xb, te.index.to_numpy()
 
 

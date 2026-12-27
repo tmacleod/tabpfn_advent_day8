@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAIRS = [("think_ids", "normal"), ("think_ids", "normal_ids"), ("normal_ids", "normal"), ("normal_ids", "normal_scrambled"),
          ("normal_scrambled", "normal"), ("think", "normal"),
          ("think_ids", "think"), ("think_ids", "think_scrambled"), ("raw_think_ids", "raw_normal"),
-         ("raw_think_ids", "raw_normal_ids"), ("raw_normal_ids", "raw_normal"), ("raw_think_ids", "normal"), ("normal", "raw_normal"), ("normal", "catboost"),
+         ("raw_think_ids", "raw_normal_ids"), ("raw_normal_ids", "raw_normal"), ("raw_normal_codes", "raw_normal"), ("raw_normal_ids", "raw_normal_codes"), ("raw_think_ids", "normal"), ("normal", "raw_normal"), ("normal", "catboost"),
          ("catboost", "raw_catboost")]
 
 

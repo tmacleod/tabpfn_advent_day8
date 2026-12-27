@@ -53,3 +53,11 @@ All results above were in: 60 seconds of Thinking added nothing over the same ta
 
 ## Addendum 5: a third row on the page
 After the results, the page also shows `normal` ("Plain") beside `normal_ids` ("Name tag") and `think_ids` ("Name tag + Thinking"). The clips are the same six, still picked by comparing only the last two.
+
+## Addendum 6: do the ID names give anything away? Declared before it was run
+Our IDs look like `mitdb_100` and `svdb_800`. The prefix says which database a person came from, and the databases hold very different shares of early beats. Test people are never in training, but a name could still hint at their database. Shuffling the training IDs (Addendum 2) can't rule that out. So `raw_normal_codes` repeats `raw_normal_ids` (beats only, Thinking off, all four folds) with each person renamed to a random 8-character code. The rows still belong together; the name says nothing.
+
+- Codes beat no IDs under the usual ON rule: the gain comes from knowing which beats belong together, and the names are cleared.
+- Otherwise: the ID result may depend on the names. We say so at the top of the README and withdraw the claim that the name tag did it.
+
+Codes minus the original names is reported either way.
