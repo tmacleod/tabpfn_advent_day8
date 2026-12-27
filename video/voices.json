@@ -1,0 +1,13 @@
+{
+ "marzipan": {
+  "engine": "qwen-design",
+  "pick": "consistent",
+  "wer_slack": 0.05,
+  "style": "A bright, quick, eager young woman with a clear American accent and a light, slightly high voice: a Christmas workshop elf who runs quality control and adores gadgets. Playful, expressive, great comic timing."
+ },
+ "beep": {
+  "engine": "qwen-clone",
+  "design": "A middle-aged man with a low, dry, deadpan voice and a soft, neutral British accent. Calm, unhurried and faintly amused, like a patient hospital machine that has seen everything. Very clear diction, especially for numbers. Close to the microphone, no reverb.",
+  "ref_text": "Good evening. I am a heart monitor. I have been counting for eleven years, and I have never once been surprised."
+ }
+}

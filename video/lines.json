@@ -1,0 +1,151 @@
+[
+ {
+  "scene": "open",
+  "who": "beep",
+  "text": "This is a real heart. Some of those beats came early. Did you catch them?",
+  "say": "This is a real heart. [pause 0.5] Some of those beats came early. [pause 0.4] Did you catch them?"
+ },
+ {
+  "scene": "switch",
+  "who": "marzipan",
+  "text": "I'm Marzipan. I run quality control, and I have a switch!",
+  "say": "I'm Marzipan! I run quality control, and... I have a switch!",
+  "instruct": "Bright and proud, then a delighted, conspiratorial 'I have a switch'."
+ },
+ {
+  "scene": "switch",
+  "who": "marzipan",
+  "text": "Flip it, and TabPFN-4 thinks for a whole minute first. So when do I flip it?",
+  "say": "Flip it, and Tab P. F. N. four... thinks, for a whole minute, first. [pause 0.3] So... when do I flip it?",
+  "instruct": "Eager explaining, then a curious, itching-to-do-it question."
+ },
+ {
+  "scene": "hearts",
+  "who": "beep",
+  "text": "Let's ask some hearts. 284,000 beats, and it's always tested on people it has never met.",
+  "say": "Let's ask some hearts. Two hundred and eighty-four thousand beats, and it's always tested on people it has never met."
+ },
+ {
+  "scene": "hearts",
+  "who": "beep",
+  "text": "For every thousand normal beats, it may cry wolf ten times.",
+  "say": "For every thousand normal beats, it may cry wolf ten times."
+ },
+ {
+  "scene": "plain",
+  "who": "marzipan",
+  "text": "The plain model first.",
+  "say": "The plain model, first!",
+  "instruct": "Brisk and businesslike, ready to start."
+ },
+ {
+  "scene": "plain",
+  "who": "beep",
+  "text": "Of every thousand early beats, it catches 332.",
+  "say": "Of every thousand early beats, it catches three hundred and thirty-two."
+ },
+ {
+  "scene": "both",
+  "who": "marzipan",
+  "text": "Now a name tag on every beat, so it knows whose is whose. And... switch!",
+  "say": "Now a name tag on every beat, so it knows whose is whose. [pause 0.3] And... [pause 0.3] switch!",
+  "instruct": "Busy and cheerful, then barely contained excitement, and a gleeful 'switch!'."
+ },
+ {
+  "scene": "both",
+  "who": "beep",
+  "text": "435.",
+  "say": "Four hundred and thirty-five."
+ },
+ {
+  "scene": "party",
+  "who": "marzipan",
+  "text": "A hundred and three more! Flip them all!",
+  "say": "A hundred and three more! [pause 0.2] Flip them all!",
+  "instruct": "Ecstatic, shouting to the whole workshop."
+ },
+ {
+  "scene": "freeze",
+  "who": "beep",
+  "text": "Marzipan. You changed two things.",
+  "say": "Marzipan. [pause 0.7] You changed two things."
+ },
+ {
+  "scene": "truth",
+  "who": "marzipan",
+  "text": "...Oh.",
+  "say": "Oh.",
+  "instruct": "Small, quiet, deflated, caught out."
+ },
+ {
+  "scene": "truth",
+  "who": "beep",
+  "text": "Same name tags. Switch off. 455.",
+  "say": "Same name tags. [pause 0.3] Switch off. [pause 0.7] Four hundred and fifty-five."
+ },
+ {
+  "scene": "title",
+  "who": "marzipan",
+  "text": "It wasn't the thinking. It was the name tag.",
+  "say": "It wasn't the thinking. [pause 0.4] It was the name tag.",
+  "instruct": "Slow, wondering realisation, soft, then certain."
+ },
+ {
+  "scene": "tests",
+  "who": "beep",
+  "text": "We set the bar before we started: twenty more catches, or it isn't worth it.",
+  "say": "We set the bar before we started. Twenty more catches, or it isn't worth it."
+ },
+ {
+  "scene": "tests",
+  "who": "beep",
+  "text": "Three fair tests. None came close.",
+  "say": "Three fair tests. [pause 0.3] None came close."
+ },
+ {
+  "scene": "five",
+  "who": "marzipan",
+  "text": "Maybe a minute is too short!",
+  "say": "Maybe a minute is too short!",
+  "instruct": "Hopeful, bargaining, a little desperate."
+ },
+ {
+  "scene": "five",
+  "who": "beep",
+  "text": "We gave it five. It still didn't beat switching it off. It did run up nine times the bill.",
+  "say": "We gave it five. It still didn't beat switching it off. [pause 0.3] It did run up nine times the bill."
+ },
+ {
+  "scene": "clips",
+  "who": "beep",
+  "text": "Here are its best clip and its worst. Sometimes it hears more. Sometimes it hears nothing.",
+  "say": "Here are its best clip, and its worst. Sometimes it hears more. [pause 0.4] Sometimes it hears nothing."
+ },
+ {
+  "scene": "rule",
+  "who": "marzipan",
+  "text": "So, my rule. Rows from the same person, or the same machine? Try the name tag first, switch off.",
+  "say": "So, my rule. Rows from the same person, or the same machine? Try the name tag first, switch off.",
+  "instruct": "Wiser now, warm, clear and confident, teaching."
+ },
+ {
+  "scene": "rule",
+  "who": "marzipan",
+  "text": "Then test the switch against that. Flip it only if it wins by enough.",
+  "say": "Then test the switch against... that. Flip it only if it wins by enough.",
+  "instruct": "Clear, confident, with a small knowing emphasis on 'that'."
+ },
+ {
+  "scene": "end",
+  "who": "beep",
+  "text": "There's a script that runs this on your own table. And you can play the hearts yourself.",
+  "say": "There's a script that runs this on your own table. And you can play the hearts yourself."
+ },
+ {
+  "scene": "end",
+  "who": "marzipan",
+  "text": "I got four out of fourteen.",
+  "say": "I got four out of fourteen.",
+  "instruct": "Cheerfully unashamed, a throwaway punchline."
+ }
+]
