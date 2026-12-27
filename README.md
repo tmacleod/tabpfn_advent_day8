@@ -2,53 +2,55 @@
 
 **Advent of TabPFN-4, Door 08: Thinking. When should Marzipan flip the switch?**
 
-**It wasn't the thinking. It was the name tag.** We asked TabPFN-4 to find early heartbeats in people it had never met. Thinking plus person IDs caught 103 more of every 1,000 than the plain model, a clear win by the rules we set in advance. Then we gave the IDs to the plain model, with Thinking off. It did just as well, for less than a third of the tokens.
+**It wasn't the thinking. It was the name tag.** We asked TabPFN-4 to find early heartbeats in people it had never met. Adding person IDs and Thinking together looked like a big win for Thinking. Then we kept the IDs and switched Thinking off:
 
-![Early beats caught per 1,000 by arm: the person ID lifts the catch, Thinking doesn't](results/hero.png)
+| Same heartbeats, beats-only table | Early beats caught per 1,000 | Fit + predict | Tokens |
+|---|---:|---:|---:|
+| Plain | 332 | 10 s | 34k |
+| Person IDs + Thinking | 435 | 111 s | 117k |
+| **Person IDs, Thinking off** | **455** | **9 s** | **34k** |
 
-**[▶ Play it in your browser](https://tmacleod.github.io/tabpfn_advent_day8/):** listen to a real heart, tap the early beats, and see your marks beside TabPFN-4's, with Thinking off and on.
+The main test, fixed before the first run, used a richer table. There, Thinking with IDs gained 51 per 1,000 over plain (95% interval −12 to +93), but lost 4 against the same model with IDs (−24 to +9). We had said 20 was the smallest gain worth paying for. **Verdict: leave it off.**
+
+[![A heart trace with rows of marks: experts, you, plain, name tag, name tag plus Thinking](results/game.png)](https://tmacleod.github.io/tabpfn_advent_day8/)
+
+**[▶ Play it in your browser](https://tmacleod.github.io/tabpfn_advent_day8/):** listen to a real heart, tap the early beats, and compare your marks with TabPFN-4's. Above, with sample taps, is the clip where Thinking gained the most; the next one is where it lost the most.
 
 ## The answer for Marzipan
 
-1. **Does your table have several rows per person, machine or site?** Pass that column as `group_col` and leave Thinking **off**. It works in normal mode too, and here it cost 0.4% more tokens.
-2. **Then test Thinking against that**, not against the plain model. If you add the IDs and flip the switch at the same time, Thinking gets the credit for both.
-3. **Flip it only if it wins by a margin you named first.** On both of our tables it didn't.
+1. **Does your table have several rows per person, machine or site?** Try that column as `group_col` first, with Thinking **off**. It works in normal mode too, and here it cost 0.4% more tokens.
+2. **Then test Thinking against that**, not against the plain model. If you add the IDs and flip the switch at the same time, you can't tell which one helped.
+3. **Flip it only if it wins by a margin you named first.** On our two kinds of table it didn't.
 
-Run that test on your own table, three fits and one answer:
+This script runs that test on your own table: three fits, then a verdict on each switch.
 
 ```
 python scripts/name_tag_test.py my.csv --target failed --group machine_id --quote   # price first
 python scripts/name_tag_test.py my.csv --target failed --group machine_id
 ```
 
-Here is what it printed for a 14,520-beat slice of our data (86,753 tokens). With only 31 people held out, it can't tell, and it says so:
-
-```
-plain              average precision 0.668     5 s    12,000 tokens
-+ IDs              average precision 0.663     5 s    12,000 tokens
-+ IDs + Thinking   average precision 0.669    79 s    62,753 tokens
-ID column: -0.005 (-0.089 to +0.090), no clear gain
-Thinking: +0.006 (-0.016 to +0.039), no clear gain
-```
-
 ## What we measured
 
-284,395 heartbeats from 121 people or recordings, split so that nobody is in both training and test. The score is the share of early (supraventricular) beats caught when 10 of every 1,000 other beats may be flagged by mistake, averaged over the 81 people who have at least 10 early beats.
+284,395 heartbeats from 121 people or recordings, split so that nobody is in both training and test. The score is the share of early (supraventricular) beats caught when 10 of every 1,000 other beats may be flagged by mistake, averaged over the 81 people who have at least 10 early beats. The cut-off is set on the test fold itself, the same way for every arm, so read the scores as a comparison and not as a forecast.
 
-| Table | Thinking | Person ID | Caught per 1,000 | All beats pooled | Tokens per run | Fit + predict |
-|---|---|---|---:|---:|---:|---:|
-| Beats only | off | no | 332 | 351 | 33,827 | 10 s |
-| Beats only | off | **yes** | **455** | 400 | 33,966 | 9 s |
-| Beats only | 60 s | yes | 435 | 396 | 117,372 | 111 s |
-| + own rhythm | off | no | 480 | 388 | 34,662 | 9 s |
-| + own rhythm | off | shuffled | 472 | 382 | 34,801 | 11 s |
-| + own rhythm | 60 s | no | 479 | 382 | 118,764 | 83 s |
-| + own rhythm | off | **yes** | **534** | 422 | 34,801 | 6 s |
-| + own rhythm | 60 s | yes | 531 | 423 | 119,043 | 95 s |
+![Early beats caught per 1,000 by arm: person IDs lift the catch, Thinking doesn't](results/hero.png)
+
+| Table | Thinking | Person ID | Caught per 1,000 | All beats pooled | Average precision | Tokens per run | Fit + predict |
+|---|---|---|---:|---:|---:|---:|---:|
+| Beats only | off | no | 332 | 351 | 0.566 | 33,827 | 10 s |
+| Beats only | off | **yes** | **455** | 400 | 0.651 | 33,966 | 9 s |
+| Beats only | 60 s | yes | 435 | 396 | 0.640 | 117,372 | 111 s |
+| + own rhythm | off | no | 480 | 388 | 0.614 | 34,662 | 9 s |
+| + own rhythm | off | shuffled | 472 | 382 | 0.603 | 34,801 | 11 s |
+| + own rhythm | 60 s | no | 479 | 382 | 0.611 | 118,764 | 83 s |
+| + own rhythm | off | **yes** | **534** | 422 | 0.651 | 34,801 | 6 s |
+| + own rhythm | 60 s | yes | 531 | 423 | 0.649 | 119,043 | 95 s |
 
 "Own rhythm" means six features that compare each beat with that person's usual timing. CatBoost, with no IDs, catches 483 with own rhythm and 353 without. One run is one of four folds: about 36,000 training beats, about 71,000 scored. Times include the network.
 
-**Did Thinking help, with everything else equal?** No, three times out of three.
+Thinking was told to optimise average precision. It didn't improve that either: 0.640 against 0.651, 0.649 against 0.651, and 0.611 against 0.614. Meanwhile, plain mode with IDs on raw beats (0.651) matched the table with hand-made rhythm features and IDs (0.651).
+
+**Did Thinking help, with everything else equal?** None of the three comparisons leaves room for a gain of 20 per 1,000.
 
 | Thinking on minus off | Gain per 1,000 (95% interval) | People helped / hurt | Verdict |
 |---|---:|---:|---|
@@ -64,9 +66,9 @@ Thinking: +0.006 (-0.016 to +0.039), no clear gain
 | Own rhythm | +55 (−6 to +105) | 36 / 28 | **CAN'T TELL** |
 | Own rhythm, true IDs minus shuffled IDs | +63 (+1 to +121) | 39 / 28 | **ON, barely** |
 
-Shuffled IDs did nothing (−8, −28 to +6), so an extra column isn't enough: the model needs to know whose beat is whose. That result is borderline. With other random seeds for the interval, its lower end falls between −1 and +1.
+Shuffled IDs added nothing over plain (−8, −28 to +6), which suggests that the grouping itself matters and not just an extra column. This control is borderline: with other random seeds the interval's lower end falls between −1 and +1. We didn't run it on the beats-only table. Gains are computed before rounding.
 
-**The trap.** On the beats-only table, "Thinking with IDs" against "plain" reads **+103 (+28 to +154)** and passes our ON rule. That comparison changes two things at once, and the switch wasn't the one that worked.
+**The trap.** On the beats-only table, "Thinking with IDs" against "plain" reads **+103 (+28 to +154)** and passes our ON rule. That comparison changes two things at once. With the IDs alone, the gain is +123.
 
 ![Tokens against early beats caught](results/tradeoff.png)
 
@@ -81,7 +83,7 @@ We repeated one 60-second fit and ran one of 300 seconds, on the same 30 people,
 | 60 s, repeated | 526 | 118,736 |
 | 300 s | 527 | 316,496 |
 
-Five times the thinking bought nothing here, and a repeat moved the score by 4.
+Five minutes against off is −5 (−35 to +25): no sign of a gain, though one fold is too small to rule out 20. It used nine times the tokens. The repeat moved the score by 4.
 
 ## A second kind of table, and a bet
 
@@ -93,7 +95,21 @@ Before running it, we bet that Thinking would not help with hospital readmission
 | + patient ID | 297 | 39,970 |
 | + patient ID + Thinking | 293 | 111,007 |
 
-Thinking minus the same table with IDs: −4 (−12 to +5). The bet held. With so few stays per patient, the ID had little to add as well.
+Thinking minus the same table with IDs: −4 (−12 to +5). The bet held. The ID added just 3 per 1,000 here, on a table where most patients appear once.
+
+## What the script prints
+
+For a 14,520-beat slice of our data (86,753 tokens). With only 31 people held out, it can't tell, and it says so:
+
+```
+plain              average precision 0.668     5 s    12,000 tokens
++ IDs              average precision 0.663     5 s    12,000 tokens
++ IDs + Thinking   average precision 0.669    79 s    62,753 tokens
+ID column: -0.005 (-0.089 to +0.090), no clear gain
+Thinking: +0.006 (-0.016 to +0.039), no clear gain
+```
+
+Its verdict uses average precision and has no minimum gain built in, so name your own.
 
 ## Limits
 
@@ -104,7 +120,7 @@ Thinking minus the same table with IDs: −4 (−12 to +5). The bet held. With s
 - **This is not a medical device.** The recordings are finished, some features look at later beats, and the databases supply the beat positions. Pacemaker recordings are left out.
 - Intervals resample people, not fits.
 
-## Rebuild every number, free
+## Rebuild the results, free
 
 Needs Python 3.13. No API key and no tokens:
 
