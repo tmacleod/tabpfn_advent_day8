@@ -19,7 +19,7 @@ from run_tabpfn import ACCOUNT_RESERVE, daily_left, records, used_and_limit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "rival_runs.jsonl"
-CAP = 3_200_000
+CAP = 3_200_671
 SPENT_ELSEWHERE = 86_753   # trying scripts/name_tag_test.py
 CELLS = [("backblaze", 21_000), ("cmapss", 20_000), ("backblaze", 70_000), ("backblaze", 2_100), ("cmapss", 2_000)]
 SCORE = {"backblaze": "auc_pr", "cmapss": "rmse_log"}

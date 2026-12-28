@@ -14,3 +14,4 @@
 {"dataset": "backblaze", "n_train": 2100, "seed": 2, "ids": true, "score": 0.5139697657710302, "seconds": 3.9, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:56:59-0600"}
 {"dataset": "cmapss", "n_train": 2000, "seed": 0, "ids": true, "score": 0.30244307926003494, "seconds": 2.8, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:57:02-0600"}
 {"dataset": "cmapss", "n_train": 2000, "seed": 1, "ids": true, "score": 0.2856883476946691, "seconds": 3.7, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T14:57:07-0600"}
+{"dataset": "cmapss", "n_train": 2000, "seed": 2, "ids": true, "score": 0.2923139035435455, "seconds": 2.7, "tokens": 12000, "tokens_quoted": 12000, "when": "2026-12-27T22:35:56-0600"}
