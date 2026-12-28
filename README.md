@@ -12,7 +12,7 @@
 
 The main test, fixed before the first run, used a richer table. There, Thinking with IDs gained 51 per 1,000 over plain (95% interval −12 to +93), but lost 4 against the same model with IDs (−24 to +9). We had said 20 was the smallest gain worth paying for. **Verdict: leave it off.**
 
-**It isn't just hearts.** A public study found that Thinking pays on hard-drive failures and jet-engine wear, but gave the ID only to Thinking. We ran the missing case, the ID with Thinking off: it [explains the gain in four of their five tables](#the-same-missing-control-in-a-published-result).
+**It isn't just hearts.** A public study found that Thinking pays on hard-drive failures and jet-engine wear, but gave the ID only to Thinking. We ran the missing case, the ID with Thinking off: it [explains the gain at four of the five table sizes where they reported one](#the-same-missing-control-in-a-published-result).
 
 [![A heart trace with rows of marks: experts, you, plain, name tag, name tag plus Thinking](results/game.png)](https://tmacleod.github.io/tabpfn_advent_day8/)
 
@@ -22,7 +22,7 @@ The main test, fixed before the first run, used a richer table. There, Thinking 
 
 1. **Does your table have several rows per person, machine or site?** Try that column as `group_col` first, with Thinking **off**. It works in normal mode too, and here it cost 0.4% more tokens.
 2. **Then test Thinking against that**, not against the plain model. If you add the IDs and flip the switch at the same time, you can't tell which one helped.
-3. **Flip it only if it wins by a margin you named first.** On our two kinds of table it didn't, and on four of five published ones it didn't either.
+3. **Flip it only if it wins by a margin you named first.** On our two kinds of table it didn't, and at four of five published table sizes it didn't either.
 
 This script runs that test on your own table: three fits, then a verdict on each switch.
 
@@ -97,13 +97,13 @@ Five minutes against off is −5 (−35 to +25): no sign of a gain, though one f
 |---|---:|---:|---:|---:|---:|---:|---|
 | Hard drives | 70,000 | 0.558 | 0.598 | **0.628** | −0.029 (−0.008, −0.057, −0.023) | 149,151 / 25,018 | THE ID EXPLAINS IT |
 | Hard drives | 21,000 | 0.533 | 0.578 | **0.588** | −0.010 (−0.004, −0.024, −0.003) | 119,928 / 12,000 | THE ID EXPLAINS IT |
-| Hard drives | 2,100 | 0.428 | 0.491 | **0.458** | +0.033 (+0.117, −0.015, −0.003) | 72,274 / 12,000 | CAN'T TELL |
-| Jet engines* | 20,000 | 0.269 | 0.253 | **0.254** | +0.001 (+0.003, −0.000, +0.001) | 114,165 / 12,000 | THE ID EXPLAINS IT |
-| Jet engines* | 2,000 | 0.304 | 0.293 | **0.293** | +0.001 (+0.006, −0.001, −0.002) | 40,846 / 12,000 | THE ID EXPLAINS IT |
+| Hard drives | 2,100 | 0.428 | 0.491 | 0.458 | +0.033 (+0.117, −0.015, −0.003) | 72,274 / 12,000 | CAN'T TELL |
+| Jet engines* | 20,000 | 0.269 | 0.253 | 0.254 | +0.001 (+0.003, −0.000, +0.001) | 114,165 / 12,000 | THE ID EXPLAINS IT |
+| Jet engines* | 2,000 | 0.304 | 0.293 | 0.293 | +0.001 (+0.006, −0.001, −0.002) | 40,846 / 12,000 | THE ID EXPLAINS IT |
 
 Average precision for drives; \*error (RMSE of the log) for engines, where lower is better. Gains are signed so that plus favours Thinking.
 
-**The ID explains the gain in four of five tables.** On the smallest drive table Thinking may add something, but all of it comes from one split. The verdict rule and its margins (theirs: 0.02 and 0.01) were [committed before the run](PROTOCOL.md). Two of their plain runs repeated within 0.002 first. With three splits each this is a check, not a proof, and their other findings, such as hand-made window features being hard to beat, are untouched.
+**The ID explains the gain at four of five table sizes.** On the smallest drive table Thinking may add something, but all of it comes from one split. The verdict rule and its margins (theirs: 0.02 and 0.01) were [committed before the run](PROTOCOL.md). Two of their plain runs repeated within 0.002 first. With three splits each this is a check, not a proof, and their other findings, such as hand-made window features being hard to beat, are untouched.
 
 ## A second kind of table, and a bet
 
